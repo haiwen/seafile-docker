@@ -40,7 +40,7 @@ RUN export DEBIAN_FRONTEND=noninteractive && apt-get install -y tzdata \
 RUN apt-get install -y python3 python3-pip python3-rados && \
     rm /usr/lib/python3.12/EXTERNALLY-MANAGED && \
     rm -f /usr/bin/python && ln -s /usr/bin/python3 /usr/bin/python && \
-    pip3 install --no-cache-dir --ignore-installed -U pip wheel setuptools && \
+    pip3 install --no-cache-dir --ignore-installed -U pip wheel setuptools pyOpenSSL cryptography && \
     rm -rf /usr/lib/python3/dist-packages/*-info && rm -f /usr/local/lib/python3.12/dist-packages/pip/_vendor/bom.cdx.json
 
 RUN pip3 install --no-cache-dir --timeout=3600 --ignore-installed \
