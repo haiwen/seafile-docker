@@ -30,15 +30,15 @@ RUN export DEBIAN_FRONTEND=noninteractive && apt-get install -y tzdata \
     libxmlsec1 xmlsec1 \
     zlib1g-dev pwgen openssl poppler-utils \
     fuse \
-    ldap-utils libldap2-dev ca-certificates dnsutils \
+    ldap-utils libldap-dev libldap2-dev libsasl2-dev ca-certificates dnsutils \
     clamdscan iputils-ping \
     ttf-wqy-microhei ttf-wqy-zenhei xfonts-wqy pkg-config
 
 # Python3
-RUN apt-get install -y python3 python3-pip python3-setuptools python3-ldap python3-rados python3-oauthlib && \
+RUN apt-get install -y python3 python3-pip python3-rados && \
     rm /usr/lib/python3.12/EXTERNALLY-MANAGED && \
     rm -f /usr/bin/python && ln -s /usr/bin/python3 /usr/bin/python && \
-    pip3 install --no-cache-dir --ignore-installed -U pip wheel setuptools pyasn1 pyjwt cryptography six httplib2 python-ldap && \
+    pip3 install --no-cache-dir --ignore-installed -U pip wheel setuptools && \
     rm -rf /usr/lib/python3/dist-packages/*-info && rm -f /usr/local/lib/python3.12/dist-packages/pip/_vendor/bom.cdx.json
 
 RUN pip3 install --no-cache-dir --timeout=3600 --ignore-installed \
@@ -46,7 +46,9 @@ RUN pip3 install --no-cache-dir --timeout=3600 --ignore-installed \
     click termcolor colorlog pytz \
     sqlalchemy==2.0.* gevent==24.2.* pymysql==1.1.* jinja2 markupsafe==2.0.1 django-pylibmc pylibmc psd-tools lxml \
     django==4.2.* cffi==1.17.0 future==1.0.* mysqlclient==2.2.* captcha==0.6.* django_simple_captcha==0.6.* \
-    pyjwt==2.15.* djangosaml2==1.9.* pysaml2==7.3.* pycryptodome==3.20.* python-ldap==3.4.* pillow==13.0.* pillow-heif==0.18.*
+    pyjwt==2.15.* djangosaml2==1.9.* pysaml2==7.3.* pycryptodome==3.20.* python-ldap==3.4.* pillow==13.0.* pillow-heif==0.18.* && \
+    pip3 install --no-cache-dir --ignore-installed -U pyOpenSSL cryptography && \
+    rm -rf /usr/local/lib/python3.12/dist-packages/cryptography-43.*.dist-info /usr/local/lib/python3.12/dist-packages/pyOpenSSL-24.*.dist-info
 
 # Scripts
 COPY scripts_12.0 /scripts

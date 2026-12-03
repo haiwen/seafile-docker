@@ -36,7 +36,7 @@ RUN export DEBIAN_FRONTEND=noninteractive && apt-get install -y tzdata \
 RUN apt-get install -y python3 python3-pip python3-rados && \
     rm /usr/lib/python3.12/EXTERNALLY-MANAGED && \
     rm -f /usr/bin/python && ln -s /usr/bin/python3 /usr/bin/python && \
-    pip3 install --no-cache-dir --ignore-installed -U pip wheel setuptools pyOpenSSL cryptography && \
+    pip3 install --no-cache-dir --ignore-installed -U pip wheel setuptools && \
     rm -rf /usr/lib/python3/dist-packages/*-info && rm -f /usr/local/lib/python3.12/dist-packages/pip/_vendor/bom.cdx.json
 
 RUN pip3 install --no-cache-dir --timeout=3600 --ignore-installed \
@@ -44,7 +44,9 @@ RUN pip3 install --no-cache-dir --timeout=3600 --ignore-installed \
     sqlalchemy==2.0.* pymysql==1.1.* jinja2 django-pylibmc pylibmc psd-tools lxml \
     django==5.2.* cffi==2.0.* future==1.0.* mysqlclient==2.2.* captcha==0.7.* django_simple_captcha==0.6.* \
     pyjwt==2.15.* djangosaml2==1.11.* pysaml2==7.5.* pycryptodome==3.23.* python-ldap==3.4.* \
-    pillow==13.0.* pillow-heif==1.8.* cairosvg==2.9.*
+    pillow==13.0.* pillow-heif==1.8.* cairosvg==2.9.* && \
+    pip3 install --no-cache-dir --ignore-installed -U pyOpenSSL cryptography && \
+    rm -rf /usr/local/lib/python3.12/dist-packages/cryptography-43.*.dist-info /usr/local/lib/python3.12/dist-packages/pyOpenSSL-24.*.dist-info
 
 # Scripts
 COPY scripts_14.0 /scripts
