@@ -27,8 +27,8 @@ logger = logging.getLogger(__name__)
 
 def collect_upgrade_scripts(from_version, to_version):
     """
-    Give the current installed version, calculate which upgrade scripts we need
-    to run to upgrade it to the latest verison.
+    Given the current installed version, calculate which upgrade scripts we need
+    to run to upgrade it to the latest version.
 
     For example, given current version 5.0.1 and target version 6.1.0, and these
     upgrade scripts:

@@ -2,7 +2,7 @@
 #coding: UTF-8
 
 """
-Bootstraping seafile server, letsencrypt (verification & cron job).
+Bootstrapping seafile server, letsencrypt (verification & cron job).
 """
 
 import argparse
@@ -130,7 +130,7 @@ def init_seafile_server():
     if exists(join(shared_seafiledir, 'seafile-data')):
         if not exists(version_stamp_file):
             update_version_stamp(os.environ['SEAFILE_VERSION'])
-        # sysbol link unlink after docker finish.
+        # symbolic link unlink after docker finish.
         latest_version_dir='/opt/seafile/seafile-server-latest'
         current_version_dir='/opt/seafile/' + get_conf('SEAFILE_SERVER', 'seafile-server') + '-' +  read_version_stamp()
         if not exists(latest_version_dir):
